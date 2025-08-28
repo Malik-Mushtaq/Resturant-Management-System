@@ -1,0 +1,262 @@
+/* ------------------------------
+   Layout
+------------------------------ */
+
+/* Reset box-sizing */
+
+
+.drawer-layout {
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ------------------------------
+   Top Navbar
+------------------------------ */
+.top-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: #1f2937; /* gray-800 */
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  border-bottom: 1px solid #374151; /* gray-700 */
+  z-index: 1300;
+}
+
+.drawer-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* ------------------------------
+   Sidebar
+------------------------------ */
+.drawer-sidebar {
+  position: fixed;
+  top: 60px; /* below navbar */
+  left: 0;
+  width: 240px;
+  height: calc(100vh - 60px);
+  background: #111827; /* gray-900 */
+  padding: 1rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-right: 1px solid #374151;
+  transition: transform 0.3s ease;
+  z-index: 1200;
+  overflow-y: auto;
+}
+
+/* Sidebar Links */
+.drawer-sidebar a,
+.submenu-toggle {
+  color: #d1d5db;
+  text-decoration: none;
+  padding: 0.65rem 1rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: background 0.2s, color 0.2s;
+  display: block;
+  text-align: left;
+}
+
+.drawer-sidebar a:hover,
+.submenu-toggle:hover {
+  background: #374151;
+  color: #fff;
+}
+
+.active-link {
+  background: #2563eb; /* blue-600 */
+  color: #fff !important;
+  font-weight: 600;
+}
+
+/* ------------------------------
+   Hamburger Button (☰)
+------------------------------ */
+.menu-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.6rem;
+  cursor: pointer;
+  display: block; /* visible on mobile */
+}
+
+/* ------------------------------
+   Responsive
+------------------------------ */
+@media (max-width: 768px) {
+  .drawer-sidebar {
+    transform: translateX(-100%);
+  }
+  .drawer-sidebar.open {
+    transform: translateX(0);
+  }
+  .main-content {
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 769px) {
+  .drawer-sidebar {
+    transform: translateX(0);
+  }
+  .main-content {
+    margin-left: 240px;
+  }
+  .menu-btn {
+    display: none; /* hide ☰ on desktop */
+  }
+}
+
+/* ------------------------------
+   Content
+------------------------------ */
+.main-content {
+  flex: 1;
+  margin-top: 60px;
+  padding: 1rem;
+  background: #f9fafb;
+  overflow-y: auto;
+}
+
+/* ------------------------------
+   User Profile
+------------------------------ */
+.user-profile {
+  display: flex;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+}
+
+.user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  margin-right: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-weight: bold;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-name {
+  font-weight: 500;
+  color: #fff;
+}
+
+/* Dropdown */
+.dropdown-menu {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  background: #fff;
+  color: #333;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  min-width: 130px;
+  z-index: 1500;
+  overflow: hidden;
+}
+
+.dropdown-menu button {
+  background: none;
+  border: none;
+  width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.dropdown-menu button:hover {
+  background: #f3f4f6; /* gray-100 */
+}
+
+/* ------------------------------
+   Backdrop Overlay (Mobile)
+------------------------------ */
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1100;
+}
+
+.submenu {
+  display: flex;
+  flex-direction: column;
+}
+
+.submenu-toggle {
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  color: #d1d5db;
+  padding: 0.65rem 1rem;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.submenu-toggle:hover {
+  background: #374151;
+  color: #fff;
+}
+
+.submenu-items {
+  flex-direction: column;
+  margin-left: 0.75rem;
+  transition: all 0.3s ease;
+}
+
+.submenu-items a {
+  font-size: 0.9rem;
+  padding: 0.4rem 1rem;
+}
+
+.submenu-items.show {
+  display: flex; /* ✅ only visible when .show is applied */
+}
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 240px;
+  background: #fff;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  z-index: 1200;
+}
+
+.drawer.open {
+  transform: translateX(0);
+}
+
+@media (min-width: 1024px) {
+  .drawer {
+    transform: translateX(-100%); /* keep hidden by default on laptops */
+  }
+}
+

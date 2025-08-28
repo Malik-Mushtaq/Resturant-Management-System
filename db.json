@@ -1,0 +1,205 @@
+{
+  "branches": [
+    {
+      "name": "Quetta Branch",
+      "location": "Quetta",
+      "managerId": "branch-1Q",
+      "email": "quetta@gmail.com",
+      "uid": "Ht9OUe1omrYcYTSDfV2D6kdIEEh1",
+      "inventory": {
+        "chicken": 20,
+        "beef": 5,
+        "mutton": 15,
+        "bread": 4,
+        "fries": 9
+      },
+      "id": 4,
+      "reviews": [
+        {
+          "id": 1756332517148,
+          "user": "Taha",
+          "review": "Excellent!!"
+        },
+        {
+          "id": 1756332537788,
+          "user": "Malik",
+          "review": "Good Services"
+        },
+        {
+          "id": 1756341812249,
+          "user": "Farzan",
+          "review": "Fast Delivery!"
+        }
+      ]
+    },
+    {
+      "name": "Peshawar Branch",
+      "location": "Peshawar",
+      "managerId": "branch-1P",
+      "email": "peshawar@gmail.com",
+      "uid": "8hlG1INqareiCNGATpViZAmVs4w2",
+      "inventory": {
+        "chicken": 15,
+        "beef": 6,
+        "mutton": 8,
+        "bread": 20,
+        "fries": 6
+      },
+      "id": 5,
+      "reviews": [
+        {
+          "id": 1756333936725,
+          "user": "Faheem",
+          "review": "Excellent Food!!"
+        }
+      ]
+    },
+    {
+      "name": "Karachi Branch",
+      "location": "Karachi",
+      "managerId": "branch-1K",
+      "email": "karachi@gmail.com",
+      "uid": "rLrcnZCddCXu1PGFf262Cm6FVQQ2",
+      "inventory": {
+        "chicken": 20,
+        "beef": 15,
+        "mutton": 13,
+        "bread": 5,
+        "fries": 8
+      },
+      "id": 6
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Zinger Burger",
+      "price": 500
+    },
+    {
+      "id": 2,
+      "name": "Fries",
+      "price": 100
+    },
+    {
+      "id": 1756333447365,
+      "name": "Broast",
+      "price": 450
+    }
+  ],
+  "offers": [
+    {
+      "id": 1,
+      "title": "Eid-Ul-Adha Sale",
+      "description": "Sale! Sale! Come And Get It",
+      "discount": 25,
+      "validUntil": "2025-12-29"
+    }
+  ],
+  "orders": [
+    {
+      "userName": "Ali",
+      "address": "Garden",
+      "contact": "03182389459",
+      "products": [
+        {
+          "productId": 1,
+          "name": "Zinger Burger",
+          "quantity": 1,
+          "price": 450
+        }
+      ],
+      "total": 450,
+      "placedAt": "2025-08-27T14:45:29.705Z",
+      "id": 2
+    },
+    {
+      "userName": "Ali",
+      "address": "Karachi",
+      "contact": "03182389459",
+      "products": [
+        {
+          "productId": 1,
+          "name": "Zinger Burger",
+          "quantity": 1,
+          "price": 500
+        }
+      ],
+      "total": 500,
+      "placedAt": "2025-08-27T15:49:59.099Z",
+      "id": 3
+    },
+    {
+      "userName": "Aun Ali",
+      "address": "Rehmani Garden",
+      "contact": "03214568521",
+      "branchId": 5,
+      "branchName": "Peshawar Branch",
+      "products": [
+        {
+          "productId": 1756333447365,
+          "name": "Broast",
+          "quantity": 1,
+          "price": 338
+        },
+        {
+          "productId": 1,
+          "name": "Zinger Burger",
+          "quantity": 1,
+          "price": 375
+        }
+      ],
+      "total": 713,
+      "placedAt": "2025-08-27T22:33:16.667Z",
+      "id": 4
+    },
+    {
+      "userName": "Malik",
+      "address": "Jamshad Road",
+      "contact": "03214569872",
+      "branchId": 4,
+      "branchName": "Quetta Branch",
+      "products": [
+        {
+          "productId": 1,
+          "name": "Zinger Burger",
+          "quantity": 1,
+          "price": 375
+        },
+        {
+          "productId": 1756333447365,
+          "name": "Broast",
+          "quantity": 1,
+          "price": 338
+        },
+        {
+          "productId": 2,
+          "name": "Fries",
+          "quantity": 1,
+          "price": 75
+        }
+      ],
+      "total": 788,
+      "placedAt": "2025-08-28T00:42:56.402Z",
+      "id": 5
+    },
+    {
+      "userName": "Malik",
+      "address": "Karimabad",
+      "contact": "03256987453",
+      "branchId": 4,
+      "branchName": "Quetta Branch",
+      "products": [
+        {
+          "productId": 2,
+          "name": "Fries",
+          "quantity": 1,
+          "price": 75
+        }
+      ],
+      "total": 75,
+      "placedAt": "2025-08-28T00:55:05.600Z",
+      "id": 6
+    }
+  ]
+}
